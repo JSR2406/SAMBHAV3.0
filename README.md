@@ -28,3 +28,17 @@ Open the address Vite prints. Run `npm run lint` for linting and `npm run build`
 ## Team
 
 Built by the Sambhav 3.0 techfest team. [Janmejay Singh Rathore](https://github.com/JSR2406) led the technical team.
+
+## Engineering review
+
+| Implementation area | Code or documentation |
+| --- | --- |
+| Event, leaderboard and navigation UI | [`src`](src) |
+| Static assets | [`public`](public) |
+| Build and lint scripts | [`package.json`](package.json) |
+| Change notes | [`PATCHED_CHANGES.md`](PATCHED_CHANGES.md) |
+| Routing configuration | [`vercel.json`](vercel.json) |
+
+Verify event details, navigation, responsive layout and a clean production build before changing the techfest website.
+
+For code review, open a scoped [issue](https://github.com/JSR2406/SAMBHAV3.0/issues) or [pull request](https://github.com/JSR2406/SAMBHAV3.0/pulls) with a reproducible case and the relevant verification result.
