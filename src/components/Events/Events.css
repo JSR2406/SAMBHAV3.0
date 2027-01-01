@@ -1,6 +1,5 @@
 /* src/components/Events/Events.css */
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
 
 /* Global Styles */
 body {
@@ -44,7 +43,7 @@ body {
   border-radius: 24px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
   padding: 2.5rem;
-  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
               box-shadow 0.5s ease-in-out;
   color: #fff;
   display: flex;
@@ -139,16 +138,16 @@ body {
   .events-container {
     padding: 3rem 1rem;
   }
-  
+
   .events-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
   }
-  
+
   .event-card {
     padding: 2rem;
   }
-  
+
   .event-image {
     height: 150px;
   }
@@ -168,3 +167,8 @@ body {
     gap: 1rem;
   }
 }
+
+.events-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.event-card { min-width: 0; padding: 1rem; }
+.view-more-btn { word-break: break-word; background: #a53810; color: white; min-height: 44px; padding: .8rem 1rem; }
+.events-heading { color: #ffbb90; -webkit-text-fill-color: currentColor; }

@@ -7,16 +7,16 @@ import "./Events.css";
 const Events = () => {
   return (
     <div className="events-container">
-      <h1 className="events-heading">Our Events</h1>
+      <h1 className="events-heading">Archived Events</h1>
       <div className="events-grid">
         {events.map((event) => (
           <div key={event.id} className="event-card">
-            <img src={event.image} alt={event.title} className="event-image" />
+            <img src={event.image} alt="" loading="lazy" decoding="async" className="event-image" />
             <h2>{event.title}</h2>
 
             {/* Use Link so ctrl/cmd-click opens in new tab, accessible */}
             <Link to={`/event-details/${event.id}`} className="view-more-btn">
-              View More
+              View {event.title}
             </Link>
           </div>
         ))}

@@ -47,9 +47,9 @@
   gap: 10px; /* Kept the reduced gap for better spacing */
   list-style: none;
   transition: right 0.3s ease;
-  
+
   /* ✅ THIS IS THE KEY FIX: Pushes the links to the far right */
-  margin-left: 10px;; 
+  margin-left: 10px;;
   margin-right:20px;
 }
 
@@ -180,3 +180,15 @@
   }
 }
 
+
+.navbar { justify-content: space-between; background: #080d28; }
+.nav-logo { height: 64px; width: 140px; }
+.nav-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.nav-links { padding: 0; margin: 0; }
+.nav-links a[aria-current="page"] { text-decoration: underline; text-underline-offset: .4em; }
+.hamburger { width: 44px; height: 44px; padding: 11px 9px; }
+@media (max-width: 991px) {
+  .nav-links { display: none; position: absolute; top: 75px; right: 0; width: min(100vw, 320px); height: auto; max-height: calc(100dvh - 75px); overflow-y: auto; gap: 0; padding: 10px; }
+  .nav-links.open { display: flex; }
+  .nav-links a { display: block; min-height: 44px; }
+}
