@@ -1,6 +1,5 @@
 import React from "react";
 import "./About.css";
-import Navbar from "../Navbar/Navbar";
 import vis from "../Assets/vis.jpg";
 import bg from "../Assets/bg.png";
 
@@ -8,10 +7,10 @@ const About = () => {
   return (
     <>
       {/* Navbar */}
-      <Navbar />
+
 
       {/* Main About Section */}
-      <main id="about" style={{ backgroundImage: `url(${bg})` }}>
+      <section id="about" style={{ backgroundImage: `url(${bg})` }}>
         <div className="container">
           {/* Header */}
           <header className="about-header">
@@ -72,7 +71,7 @@ const About = () => {
             </div>
           </section>
         </div>
-      </main>
+      </section>
     </>
   );
 };

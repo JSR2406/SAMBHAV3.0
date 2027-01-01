@@ -269,3 +269,6 @@
   .faq-question h3 { font-size: 1.1rem; }
   .faq-item.expanded .faq-answer { padding: 0 0.8rem 1rem 3.5rem; }
 }
+.faq-question { background: transparent; border: 0; color: #fff; width: 100%; text-align: left; font: inherit; min-height: 44px; }
+.faq-label { flex: 1; font-weight: 700; }
+.faq-answer[hidden] { display: none; }

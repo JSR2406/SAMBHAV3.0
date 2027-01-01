@@ -2,42 +2,34 @@ import React from "react";
 import { Link } from "react-router-dom";
 import "./Contact.css";
 
-import Navbar from "../Navbar/Navbar";
 import logo from "../Assets/logo.png";
 import instagram from "../Assets/instagram-new.png";
 import linkedin from "../Assets/linkedin-circled--v1.png";
-import x from "../Assets/x.png";
+
 
 export default function ContactPage() {
   return (
     <div className="contact-wrapper">
       {/* Navbar */}
-      <Navbar />
+
 
       {/* Main Contact Page */}
       <div className="contact-page">
         <div className="title-container">
-          <h1>Get In Touch</h1>
+          <h1>Historical venue and contacts</h1>
           <div className="underline"></div>
         </div>
 
         <div className="main-content">
           {/* Map Section */}
           <div className="map-container">
-            <iframe
-              className="interactive-map"
-              title="Google Map Location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3781.562325830959!2d73.7691379153833!3d18.59344498736633!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b9a0a7f1a9b3%3A0x8e8a6c8e3b3e3e3!2sD.%20Y.%20Patil%20College%20of%20Engineering%2C%20Akurdi%2C%20Pune!5e0!3m2!1sen!2sin!4v1663423190822!5m2!1sen!2sin"
-              allowFullScreen=""
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            ></iframe>
+            <p>Historical venue: D.Y. Patil College of Engineering, Akurdi, Pune.</p>
           </div>
 
           {/* Contact Info Section */}
           <div className="contact-info-container">
             <div className="contact-info">
-              <h2>CONTACT US</h2>
+              <h2>ARCHIVED CONTACT DETAILS</h2>
               <div className="info-item">D.Y. Patil College of Engineering, Akurdi, Pune</div>
               <div className="info-item">+91 7447819903</div>
               <div className="info-item">+91 6376953742</div>
@@ -45,12 +37,7 @@ export default function ContactPage() {
             </div>
 
             <div className="contact-button-container">
-              <a
-                href="mailto:sambhavdypcoeoffficial@gmail.com"
-                className="contact-button"
-              >
-                Contact Here
-              </a>
+              <p>Contact availability has not been verified.</p>
             </div>
           </div>
         </div>
@@ -63,7 +50,7 @@ export default function ContactPage() {
           <div className="footer-column">
             <img src={logo} alt="Sambhav Logo" className="footer-logo" />
             <p className="footer-tagline">
-              Sambhav'25 is one of the largest technical festivals in Pune. Let's make a tech move.
+              Sambhav 3.0 techfest archive; contact and social information may no longer be current.
             </p>
           </div>
 
@@ -89,9 +76,7 @@ export default function ContactPage() {
               <a href="https://www.linkedin.com/in/sambhav-tech-fest-464167259" target="_blank" rel="noopener noreferrer">
                 <img src={linkedin} alt="LinkedIn" className="social-icon" />
               </a>
-              <a href="#" target="_blank" rel="noopener noreferrer">
-                <img src={x} alt="X/Twitter" className="social-icon" />
-              </a>
+
             </div>
           </div>
         </div>
@@ -104,7 +89,7 @@ export default function ContactPage() {
         <div className="footer-credits">
           <h4>Credits</h4>
           <p>
-            Shreeraj Babar(Technical Secretary)  , Mayuresh Kalal(Technical Co-Secretary)  , Tushar Pawar(Technical Advisory)  , Janmejay Singh Rathore (Technical Lead)  , Vedant Darange (Technical Co-Lead)  , Anam Patave  , Yash Badane  , Nikita Gadalikar  , Sammrudhi Patabhaje , Trupti Aswar , Prajwal Methe  
+            Shreeraj Babar(Technical Secretary)  , Mayuresh Kalal(Technical Co-Secretary)  , Tushar Pawar(Technical Advisory)  , Janmejay Singh Rathore (Technical Lead)  , Vedant Darange (Technical Co-Lead)  , Anam Patave  , Yash Badane  , Nikita Gadalikar  , Sammrudhi Patabhaje , Trupti Aswar , Prajwal Methe
           </p>
         </div>
       </footer>

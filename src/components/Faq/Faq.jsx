@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useState } from "react";
 import "./Faq.css";
 
 // Import images from Assets folder
@@ -6,69 +6,7 @@ import bgImage from "../Assets/bg.png";
 import circuitPattern from "../Assets/aids.png"; // example for side decorations
 
 export default function FAQ() {
-  // Create animated background particles
-  const createParticles = () => {
-    const particlesContainer = document.getElementById("particles");
-    if (!particlesContainer) return;
-
-    const particleCount = 50;
-    for (let i = 0; i < particleCount; i++) {
-      const particle = document.createElement("div");
-      particle.className = "particle";
-      particle.style.left = Math.random() * 100 + "%";
-      particle.style.top = Math.random() * 100 + "%";
-      particle.style.animationDelay = Math.random() * 6 + "s";
-      particle.style.animationDuration = Math.random() * 4 + 4 + "s";
-      particle.dataset.speed = Math.random() * 2 + 1;
-      particlesContainer.appendChild(particle);
-    }
-  };
-
-  // Toggle FAQ expand/collapse
-  const toggleFaq = (e) => {
-    const faqItem = e.currentTarget.parentElement;
-    const allFaqItems = document.querySelectorAll(".faq-item");
-
-    allFaqItems.forEach((item) => {
-      if (item !== faqItem) {
-        item.classList.remove("expanded");
-        item.querySelector(".expand-icon").textContent = "+";
-      }
-    });
-
-    const expandIcon = faqItem.querySelector(".expand-icon");
-    if (faqItem.classList.contains("expanded")) {
-      faqItem.classList.remove("expanded");
-      expandIcon.textContent = "+";
-    } else {
-      faqItem.classList.add("expanded");
-      expandIcon.textContent = "×";
-    }
-  };
-
-  useEffect(() => {
-    createParticles();
-
-    // Parallax effect
-    const handleMouseMove = (e) => {
-      const particles = document.querySelectorAll(".particle");
-      const mouseX = e.clientX / window.innerWidth;
-      const mouseY = e.clientY / window.innerHeight;
-
-      particles.forEach((particle) => {
-        const speed = parseFloat(particle.dataset.speed);
-        const x = (mouseX - 0.5) * speed * 20; // multiplier for visible movement
-        const y = (mouseY - 0.5) * speed * 20;
-        particle.style.transform = `translate(${x}px, ${y}px)`;
-      });
-    };
-
-    document.addEventListener("mousemove", handleMouseMove);
-
-    return () => {
-      document.removeEventListener("mousemove", handleMouseMove);
-    };
-  }, []);
+  const [expanded, setExpanded] = useState(null);
 
   return (
     <div
@@ -92,7 +30,7 @@ export default function FAQ() {
       </div>
 
       {/* Main content */}
-      <main className="container">
+      <section className="container">
         <h1 className="title">Frequently Asked Questions</h1>
 
         <div className="faq-container">
@@ -105,7 +43,7 @@ export default function FAQ() {
             {
               icon: "📝",
               q: "How do I register for events?",
-              a: "Registration is simple! Click the 'Register Now' button"
+              a: "Registration is unavailable in this historical archive."
             },
             {
               icon: "👥",
@@ -120,20 +58,20 @@ export default function FAQ() {
             {
               icon: "🏆",
               q: "Are there prizes and certificates?",
-              a: "Yes! We offer cash prizes, internship opportunities"
+              a: "The archived event pages describe original prizes where listed; no current prize or internship offer is implied."
             }
           ].map((faq, i) => (
-            <div className="faq-item" key={i}>
-              <div className="faq-question" onClick={toggleFaq}>
-                <div className="faq-icon">{faq.icon}</div>
-                <div><h3>{faq.q}</h3></div>
-                <div className="expand-icon">+</div>
-              </div>
-              <div className="faq-answer">{faq.a}</div>
+            <div className={`faq-item ${expanded === i ? "expanded" : ""}`} key={i}>
+              <button type="button" className="faq-question" aria-expanded={expanded === i} aria-controls={`faq-answer-${i}`} onClick={() => setExpanded(expanded === i ? null : i)}>
+                <span className="faq-icon" aria-hidden="true">{faq.icon}</span>
+                <span className="faq-label">{faq.q}</span>
+                <span className="expand-icon" aria-hidden="true">+</span>
+              </button>
+              <div id={`faq-answer-${i}`} hidden={expanded !== i} className="faq-answer">{faq.a}</div>
             </div>
           ))}
         </div>
-      </main>
+      </section>
     </div>
   );
 }

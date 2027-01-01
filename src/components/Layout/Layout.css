@@ -106,3 +106,10 @@
     font-size: 0.8rem;
   }
 }
+
+.layout-main { padding-top: 90px; }
+.archive-notice { position: relative; z-index: 2; margin: 0 auto 1rem; padding: .8rem 1rem; max-width: 1100px; color: #fff; background: #142742; border: 1px solid #65dcf5; border-radius: 6px; text-align: center; line-height: 1.5; }
+.skip-link { position: fixed; top: -200px; left: 1rem; z-index: 3000; color: #071021; background: #fff; padding: .8rem; }
+.skip-link:focus { top: .5rem; }
+:focus-visible { outline: 3px solid #ffdf80; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }

@@ -1,7 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 // ✅ CORRECTED PATH: As you specified
 import { events } from "../data/events";
-import Navbar from "../Navbar/Navbar";
 import styles from "./Details.module.css";
 
 // ✅ CORRECTED PATH: All asset imports now use ../Assets/
@@ -20,21 +19,23 @@ const FloatingIcons = () => (
 
 export default function Details() {
     const { id } = useParams();
-    const event = events.find((e) => e.id === Number(id));
+    const event = events.find((e) => String(e.id) === id);
 
     if (!event) {
         return (
             <div className={styles['event-page-wrapper']}>
-                <Navbar />
+
                 <h1 style={{ color: 'white' }}>Event Not Found</h1>
+                <Link to="/events">Return to event catalog</Link>
             </div>
         );
     }
 
     return (
         <div className={styles['event-page-wrapper']}>
-            <Navbar />
+
             <FloatingIcons />
+            <Link to="/events">Return to event catalog</Link>
 
             <div className={styles.container}>
                 <div className={styles['left-panel']}>
@@ -54,7 +55,7 @@ export default function Details() {
                             <p>{event.teamSize}</p>
                         </div>
                         <div className={styles['info-block']}>
-                            <h3>Fees</h3>
+                            <h3>Historical Fees</h3>
                             <p>{event.registrationFee}</p>
                         </div>
                     </div>
@@ -93,7 +94,7 @@ export default function Details() {
 
                     {/* ✅ FIX: Added missing Organizer and Contact section */}
                     <div className={styles.block}>
-                        <h2>Contact</h2>
+                        <h2>Archived organizer/contact (not verified current)</h2>
                         <p>
                             <strong>Organizer:</strong> {event.organizer}
                             <br />
@@ -105,26 +106,7 @@ export default function Details() {
                         </p>
                     </div>
 
-                    <div className={styles.btn}>
-                        {event.registrationLink && event.registrationLink !== "https://forms.gle/register" ? (
-                            <a
-                                href={event.registrationLink}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={styles['register-btn']}
-                            >
-                                Register
-                            </a>
-                        ) : (
-                            <button
-                                className={styles['register-btn']}
-                                style={{ opacity: 0.6, cursor: 'not-allowed' }}
-                                disabled
-                            >
-                                No Link Provided
-                            </button>
-                        )}
-                    </div>
+                    <p role="note">Registration is unavailable in this historical archive. No entry or payment can be made here.</p>
                 </div>
             </div>
         </div>

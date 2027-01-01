@@ -175,3 +175,10 @@
     font-size: 12px;
   }
 }
+.archive-hero { min-height: 70vh; display: flex !important; align-items: center; flex-direction: column; gap: 1rem; padding: 2rem 1rem; text-align: center; }
+.archive-logo { width: min(80%, 640px); height: auto; }
+.archive-hero .cta-btn { display: inline-block; text-decoration: none; color: #06101e; background: #65dcf5; }
+.archive-hero .date { color: #ffbe91; }
+.intro-toggle { min-height: 44px; background: #142742; color: white; padding: .7rem 1rem; border: 1px solid #65dcf5; border-radius: 8px; cursor: pointer; }
+#intro-video { width: min(100%, 640px); }
+#intro-video video { max-width: 100%; width: 100%; height: auto; }
